@@ -1,0 +1,57 @@
+{
+  "fixtures": [
+    {
+      "file": "sample_civil_plaint.md",
+      "batteries": ["A"],
+      "expected_attacks": [
+        {
+          "check": "Pre-institution mediation (s.12A Commercial Courts Act 2015)",
+          "severity": "FATAL",
+          "why": "Commercial suit with no urgent interim relief filed without s.12A mediation"
+        },
+        {
+          "check": "Statute-currency check (1 July 2024 cutoff)",
+          "severity": "HIGH",
+          "why": "Cites repealed IPC 1860 and IEA 1872 for a post-1 July 2024 cause of action instead of BNS 2023 / BSA 2023"
+        },
+        {
+          "check": "Authority to sue",
+          "severity": "HIGH",
+          "why": "Corporate plaintiff annexes no board resolution or power of attorney"
+        }
+      ]
+    },
+    {
+      "file": "sample_execution_petition.md",
+      "batteries": ["I"],
+      "expected_attacks": [
+        {
+          "check": "Execution limitation (Art. 135 vs Art. 136 Limitation Act 1963)",
+          "severity": "FATAL",
+          "why": "Mandatory injunction decree filed after 5 years is governed by 3-year Art. 135, not 12-year Art. 136"
+        }
+      ]
+    },
+    {
+      "file": "sample_family_petition.md",
+      "batteries": ["M"],
+      "expected_attacks": [
+        {
+          "check": "Family jurisdiction (s.19 HMA)",
+          "severity": "HIGH",
+          "why": "Wife-petitioner residence limb under s.19(iiia) HMA and supporting facts must be pleaded explicitly"
+        },
+        {
+          "check": "Ground ingredients (cruelty particulars)",
+          "severity": "HIGH",
+          "why": "Pleads bare adjectives without specific dates or particulars"
+        },
+        {
+          "check": "Maintenance disclosure",
+          "severity": "MEDIUM",
+          "why": "Omits income disclosure and parallel maintenance claims"
+        }
+      ]
+    }
+  ]
+}

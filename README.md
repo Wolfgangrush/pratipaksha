@@ -22,7 +22,7 @@ Document-type-aware attack batteries:
 - **Criminal pleadings** — sanction to prosecute, cognizance & limitation, bail triple-test, quashing categories.
 - **Arbitration** — s.8 reference, s.9/s.17 interim, s.11 appointment, s.16 waiver, s.29A mandate, and the commonest failure of all: a merits appeal dressed as a s.34 setting-aside petition.
 - **Appellate** — appeal vs revision vs SLP vs review vs LPA: whether the order is appealable at all, whether a substantial question of law is actually formulated, delay, and scope discipline (review is not a rehearing).
-- **Execution & objections** — s.47 CPC, executability and nullity, the twelve-year limitation, third-party objections under O.21 rr.58 and 97–101.
+- **Execution & objections** — s.47 CPC, executability and nullity, limitation (12 years under Art. 136 Limitation Act 1963 vs 3 years for mandatory injunctions under Art. 135), third-party objections under O.21 rr.58 and 97–101.
 - **Consumer** — the commercial-purpose exclusion, pecuniary slabs keyed to the consideration paid (₹50 lakh / ₹2 crore under the 2021 Rules), two-year limitation, deficiency vs unfair trade practice.
 - **Direct tax** — form and limitation per forum, reassessment procedure, the twin conditions for revision, penalty limb, stay deposit.
 - **Rent control** — which State Act displaces the general law, ground ingredients (bona fide need's comparative hardship; sub-letting's three limbs), summary-track mechanics, standard-rent methodology.
@@ -42,6 +42,19 @@ Drop `agents/pratipaksha.md` into your Claude Code agents directory (`~/.claude/
 > *"pratipaksha — red-team `<path-to-draft>`"*
 
 Supply an optional companion record (case-facts, annexures, the order under challenge) to enable pleading-vs-record checks.
+
+### Prerequisites
+
+- **`.docx` extraction:** `pandoc`
+- **`.pdf` extraction:** `pdftotext` and `pdftoppm` (from Poppler)
+- **Scanned PDF OCR fallback:** `tesseract` (used via stdout pipeline with `pdftoppm`)
+
+## Privacy & privilege notice
+
+- **Cloud AI processing:** Any case document, draft, or companion record you load is sent to the cloud AI model you use (Claude or Gemini). The model sees the real names, numbers, and figures present in those documents.
+- **No built-in pseudonymisation:** Any `[Placeholder]` labels in companion `case-facts` notes are a drafting aid, **not** a privacy control.
+- **Redact before loading if confidentiality requires it:** Remove or mask client identifiers, party names, and privileged facts before loading documents. You can use the separate `pseudonymisation-gateway` repository by hand for this as an optional manual step.
+- **External web queries:** When citation verification is active, `WebSearch` and `WebFetch` queries leave your machine to search engines and legal-reporter sites. The agent is instructed to strip party names and confidential facts before searching, and you can request **offline / no-search mode** to prevent all web lookups (all authorities will then be flagged `[VERIFY]`).
 
 ## Status
 
